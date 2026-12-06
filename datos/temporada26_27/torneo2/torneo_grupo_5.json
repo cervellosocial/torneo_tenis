@@ -12,7 +12,7 @@
         {"fecha": "Del 26/11/2026 a 26/01/2027", "local": "Armand", "visitante": "Ernest", "set_1": "", "set_2": "", "tie": ""},
         {"fecha": "Del 26/11/2026 a 26/01/2027", "local": "Armand", "visitante": "Fede", "set_1": "", "set_2": "", "tie": ""},
         {"fecha": "Del 26/11/2026 a 26/01/2027", "local": "Armand", "visitante": "Guille", "set_1": "1-6", "set_2": "1-6", "tie": ""},
-        {"fecha": "Del 26/11/2026 a 26/01/2027", "local": "Ernest", "visitante": "Fede", "set_1": "", "set_2": "", "tie": ""},
+        {"fecha": "Del 26/11/2026 a 26/01/2027", "local": "Ernest", "visitante": "Fede", "set_1": "4-6", "set_2": "2-6", "tie": ""},
         {"fecha": "Del 26/11/2026 a 26/01/2027", "local": "Ernest", "visitante": "Guille", "set_1": "", "set_2": "", "tie": ""},
         {"fecha": "Del 26/11/2026 a 26/01/2027", "local": "Fede", "visitante": "Guille", "set_1": "", "set_2": "", "tie": ""}
     ]
