@@ -1,0 +1,613 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Americana Individual | Final Point</title>
+
+<style>
+:root {
+  --navy: #061d30;
+  --navy2: #092b43;
+  --lime: #c8f000;
+  --paper: #f5f2e9;
+  --muted: #91a5b5;
+  --line: rgba(255,255,255,.12);
+  --g1: #c8f000;
+  --g2: #45b9e8;
+  --g3: #edaa62;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 30px 16px 50px;
+  background: var(--navy);
+  color: var(--paper);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+}
+
+.eyebrow {
+  color: var(--lime);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 28px;
+  margin-bottom: 28px;
+}
+
+h1 {
+  font-size: clamp(29px, 5vw, 46px);
+  line-height: 1;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+}
+
+h1 span { color: var(--lime); }
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.event-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.info-tag {
+  background: var(--navy2);
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.info-tag strong { color: var(--lime); }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.stat {
+  background: var(--navy2);
+  border: 1px solid var(--line);
+  padding: 17px;
+  border-radius: 8px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 27px;
+  color: var(--lime);
+  margin-bottom: 5px;
+}
+
+.stat small {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.section-title {
+  font-size: 19px;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin: 35px 0 17px;
+  letter-spacing: .3px;
+}
+
+.section-title span { color: var(--lime); }
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.group {
+  background: var(--navy2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.group-head {
+  padding: 13px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 900;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.group-1 .group-head { border-bottom: 3px solid var(--g1); }
+.group-2 .group-head { border-bottom: 3px solid var(--g2); }
+.group-3 .group-head { border-bottom: 3px solid var(--g3); }
+
+.group-head small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.players {
+  list-style: none;
+  padding: 8px 15px 13px;
+  margin: 0;
+}
+
+.players li {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.players li:last-child { border: 0; }
+
+.player-number {
+  display: inline-block;
+  color: var(--muted);
+  width: 23px;
+  font-size: 11px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+select, button {
+  background: var(--navy2);
+  border: 1px solid rgba(255,255,255,.2);
+  color: var(--paper);
+  padding: 11px 14px;
+  border-radius: 5px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--lime);
+  color: var(--navy);
+  border-color: var(--lime);
+  font-weight: 900;
+}
+
+button:hover, select:hover { border-color: var(--lime); }
+
+.round {
+  margin-bottom: 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--navy2);
+}
+
+.round-header {
+  padding: 13px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,.15);
+  border-bottom: 1px solid var(--line);
+}
+
+.round-title {
+  font-size: 13px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.round-time {
+  color: var(--lime);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.matches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.match {
+  padding: 15px;
+  min-height: 100px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.match:last-child { border-right: 0; }
+
+.court {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.court-name {
+  font-size: 10px;
+  font-weight: 900;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.group-label {
+  font-size: 9px;
+  font-weight: 900;
+  padding: 4px 7px;
+  border-radius: 3px;
+  background: rgba(255,255,255,.08);
+}
+
+.group-label.g1 { color: var(--g1); }
+.group-label.g2 { color: var(--g2); }
+.group-label.g3 { color: var(--g3); }
+
+.players-match {
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.6;
+}
+
+.vs {
+  color: var(--muted);
+  font-size: 10px;
+  margin: 0 5px;
+}
+
+.free {
+  color: var(--muted);
+  font-size: 12px;
+  font-style: italic;
+  padding-top: 12px;
+}
+
+.footer-note {
+  margin-top: 25px;
+  padding: 18px;
+  border-left: 3px solid var(--lime);
+  background: var(--navy2);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+footer {
+  text-align: center;
+  margin-top: 35px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+@media(max-width:700px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .groups { grid-template-columns: 1fr; }
+  .matches { grid-template-columns: 1fr; }
+  .match {
+    border-right: 0;
+    min-height: 0;
+    padding: 13px 16px;
+  }
+  .round-header { padding: 12px; }
+}
+
+@media print {
+  body {
+    background: white;
+    color: #061d30;
+    padding: 10px;
+  }
+  .container { max-width: 100%; }
+  .stat, .group, .round, .footer-note {
+    background: white;
+    color: #061d30;
+    border: 1px solid #ccc;
+    break-inside: avoid;
+  }
+  .stat strong, .round-time { color: #557000; }
+  .players li { border-color: #ddd; }
+  .players-match { color: #061d30; }
+  .filters, button { display: none; }
+  .round-header { background: #eee; }
+  .court-name, .subtitle, .footer-note { color: #555; }
+  .group-head { color: #061d30; }
+  footer { color: #555; }
+  .round { margin-bottom: 8px; }
+  .section-title { color: #061d30; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="eyebrow">FINAL POINT · CLUB TENNIS CERVELLÓ</div>
+  <h1>AMERICANA <span>INDIVIDUAL</span></h1>
+  <div class="subtitle">
+    Jornada de competición · Fase de liga · Todos contra todos
+  </div>
+
+  <div class="event-info">
+    <div class="info-tag">📅 <strong>12 DICIEMBRE 2026</strong></div>
+    <div class="info-tag">🕘 <strong>09:00 H</strong></div>
+    <div class="info-tag">🎾 <strong>3 PISTAS</strong></div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat">
+    <strong>14</strong>
+    <small>Participantes</small>
+  </div>
+  <div class="stat">
+    <strong>26</strong>
+    <small>Partidos</small>
+  </div>
+  <div class="stat">
+    <strong>09</strong>
+    <small>Rondas</small>
+  </div>
+  <div class="stat">
+    <strong>11:15</strong>
+    <small>Final previsto</small>
+  </div>
+</div>
+
+<h2 class="section-title">01 / <span>Grupos de competición</span></h2>
+
+<div class="groups">
+
+  <div class="group group-1">
+    <div class="group-head">
+      GRUPO 1 <small>5 JUGADORES</small>
+    </div>
+    <ul class="players">
+      <li><span class="player-number">01</span> Esther</li>
+      <li><span class="player-number">02</span> Dani (Álvarez)</li>
+      <li><span class="player-number">03</span> Joan Agudo Ramon</li>
+      <li><span class="player-number">04</span> Elena Martínez</li>
+      <li><span class="player-number">05</span> Jordi Garrido Galbas</li>
+    </ul>
+  </div>
+
+  <div class="group group-2">
+    <div class="group-head">
+      GRUPO 2 <small>5 JUGADORES</small>
+    </div>
+    <ul class="players">
+      <li><span class="player-number">01</span> Axel Villar</li>
+      <li><span class="player-number">02</span> Marc Cano</li>
+      <li><span class="player-number">03</span> Guille (Guillermo)</li>
+      <li><span class="player-number">04</span> Óscar Mogollón</li>
+      <li><span class="player-number">05</span> Ernest Clerich</li>
+    </ul>
+  </div>
+
+  <div class="group group-3">
+    <div class="group-head">
+      GRUPO 3 <small>4 JUGADORES</small>
+    </div>
+    <ul class="players">
+      <li><span class="player-number">01</span> Dani Cejas</li>
+      <li><span class="player-number">02</span> Adriana</li>
+      <li><span class="player-number">03</span> Jose María Cano Serrano</li>
+      <li><span class="player-number">04</span> Mario Flo Partagas</li>
+    </ul>
+  </div>
+
+</div>
+
+<h2 class="section-title">02 / <span>Calendario de enfrentamientos</span></h2>
+
+<div class="filters">
+  <select id="groupFilter" onchange="filterMatches()">
+    <option value="all">Todos los grupos</option>
+    <option value="1">Grupo 1</option>
+    <option value="2">Grupo 2</option>
+    <option value="3">Grupo 3</option>
+  </select>
+
+  <select id="courtFilter" onchange="filterMatches()">
+    <option value="all">Todas las pistas</option>
+    <option value="1">Pista 1</option>
+    <option value="2">Pista 2</option>
+    <option value="3">Pista 3</option>
+  </select>
+
+  <button class="primary" onclick="window.print()">IMPRIMIR HORARIO ↗</button>
+</div>
+
+<div id="schedule"></div>
+
+<div class="footer-note">
+  <strong>ORGANIZACIÓN</strong><br>
+  Cada partido tiene una duración prevista de 15 minutos.
+  Los jugadores deberán estar preparados antes de su turno y
+  comunicar el resultado a la organización al finalizar cada partido.
+  Los horarios son orientativos y podrán sufrir modificaciones
+  según el desarrollo de la competición.
+</div>
+
+<footer>
+  FINAL POINT · TENNIS TOURNAMENT MANAGEMENT · 2026
+</footer>
+
+</div>
+
+<script>
+const rounds = [
+{
+ time:"09:00 – 09:15",
+ matches:[
+  [1,3,"Dani Cejas","Mario Flo"],
+  [2,1,"Esther","Elena Martínez"],
+  [3,1,"Joan Agudo","Jordi Garrido"]
+ ]
+},
+{
+ time:"09:15 – 09:30",
+ matches:[
+  [1,3,"Dani Cejas","Adriana"],
+  [2,3,"Jose María","Mario Flo"],
+  [3,1,"Dani Álvarez","Joan Agudo"]
+ ]
+},
+{
+ time:"09:30 – 09:45",
+ matches:[
+  [1,2,"Axel Villar","Ernest Clerich"],
+  [2,2,"Marc Cano","Óscar Mogollón"],
+  [3,3,"Adriana","Jose María"]
+ ]
+},
+{
+ time:"09:45 – 10:00",
+ matches:[
+  [1,2,"Guille","Ernest Clerich"],
+  [2,2,"Axel Villar","Óscar Mogollón"],
+  [3,1,"Dani Álvarez","Jordi Garrido"]
+ ]
+},
+{
+ time:"10:00 – 10:15",
+ matches:[
+  [1,1,"Esther","Joan Agudo"],
+  [2,1,"Elena Martínez","Jordi Garrido"],
+  [3,0,"",""]
+ ]
+},
+{
+ time:"10:15 – 10:30",
+ matches:[
+  [1,2,"Axel Villar","Guille"],
+  [2,2,"Marc Cano","Ernest Clerich"],
+  [3,1,"Joan Agudo","Elena Martínez"]
+ ]
+},
+{
+ time:"10:30 – 10:45",
+ matches:[
+  [1,3,"Dani Cejas","Jose María"],
+  [2,3,"Adriana","Mario Flo"],
+  [3,1,"Esther","Jordi Garrido"]
+ ]
+},
+{
+ time:"10:45 – 11:00",
+ matches:[
+  [1,2,"Guille","Óscar Mogollón"],
+  [2,2,"Axel Villar","Marc Cano"],
+  [3,1,"Dani Álvarez","Elena Martínez"]
+ ]
+},
+{
+ time:"11:00 – 11:15",
+ matches:[
+  [1,2,"Marc Cano","Guille"],
+  [2,2,"Óscar Mogollón","Ernest Clerich"],
+  [3,1,"Esther","Dani Álvarez"]
+ ]
+}
+];
+
+const groupNames = {
+  1:"GRUPO 1",
+  2:"GRUPO 2",
+  3:"GRUPO 3"
+};
+
+function renderSchedule() {
+  const container = document.getElementById("schedule");
+
+  container.innerHTML = rounds.map((round,index) => `
+    <div class="round" data-round="${index}">
+      <div class="round-header">
+        <div class="round-title">RONDA ${index+1}</div>
+        <div class="round-time">${round.time} H</div>
+      </div>
+      <div class="matches">
+        ${round.matches.map(match => {
+          const [court,group,p1,p2] = match;
+          return `
+            <div class="match"
+              data-group="${group}"
+              data-court="${court}">
+              <div class="court">
+                <span class="court-name">PISTA ${court}</span>
+                ${group
+                  ? `<span class="group-label g${group}">${groupNames[group]}</span>`
+                  : ""}
+              </div>
+              ${group
+                ? `<div class="players-match">
+                    ${p1}<span class="vs">VS</span>${p2}
+                   </div>`
+                : `<div class="free">Pista libre</div>`
+              }
+            </div>`;
+        }).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+
+function filterMatches() {
+  const group = document.getElementById("groupFilter").value;
+  const court = document.getElementById("courtFilter").value;
+
+  document.querySelectorAll(".match").forEach(match => {
+    const groupOK = group === "all" ||
+                    match.dataset.group === group;
+    const courtOK = court === "all" ||
+                    match.dataset.court === court;
+
+    match.style.display = groupOK && courtOK ? "" : "none";
+  });
+
+  document.querySelectorAll(".round").forEach(round => {
+    const visible = [...round.querySelectorAll(".match")]
+      .some(match => match.style.display !== "none");
+
+    round.style.display = visible ? "" : "none";
+  });
+}
+
+renderSchedule();
+</script>
+
+</body>
+</html>
